@@ -72,9 +72,8 @@ def parse_response(text):
 with st.sidebar:
     st.title("🤖 Agentic RAG System")
     model_options = {
-        "Balanced (Recommended)": "qwen/qwen3-32b",
         "Deep Thinker (Slower)": "openai/gpt-oss-120b",
-        "Fast & Lightweight": "meta-llama/llama-4-scout-17b-16e-instruct",
+        "Fast & Lightweight": "openai/gpt-oss-20b",
     }
 
     def reset_conversation():
@@ -90,8 +89,8 @@ with st.sidebar:
     # Error handling for secrets to prevent crash if not set
     try:
         api_token = st.secrets["GROQ_API_KEY"]
-    except KeyError:
-        st.error("Missing GROQ_API_KEY in st.secrets")
+    except (KeyError, FileNotFoundError):
+        st.error("Missing GROQ_API_KEY in .streamlit/secrets.toml")
         st.stop()
     st.divider()
 
@@ -166,8 +165,8 @@ def get_llm_chain(model_id, api_key):
     """
     effort = None
     # Reasoning models need "room to breathe"
-    if "gpt-oss" in model_id.lower() or "qwen3" in model_id.lower():
-        effort = "high" if "gpt-oss" in model_id.lower() else "default"
+    if "gpt-oss-120b" in model_id.lower() in model_id.lower():
+        effort = "high"
         max_tokens = 4000  # Massive limit for thinking + answer
         temp = 0.6
     else:

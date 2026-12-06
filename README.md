@@ -7,11 +7,10 @@ An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system bu
 
 ## Key Features
 
-* Multi-Model Selection: Switch between llama-4 for fast responses, qwen 3 for balanced tasks and gpt-oss-120b for deep reasoning tasks.
+* Multi-Model Selection: Switch between gpt-oss-20b for fast responses, and gpt-oss-120b for deep reasoning tasks.
 * Reasoning Transparency: View the AI's internal "thought process" (Chain-of-Thought) when using gpt-oss-120b models.
 * Agentic Retrieval: Uses a "History-Aware Retriever" that rephrases user queries based on conversation context to ensure the AI always finds the most relevant information.
 * Source Citation: The assistant explicitly mentions which document it is referencing.
-* Document Prioritization: Select a "Primary Document" to give higher weight to specific sources during the search process.
 * Scientific & Technical Ready: Full support for LaTeX mathematical rendering and syntax-highlighted code blocks.
 * Local Embeddings: Efficient document indexing using sentence-transformers running locally on your CPU for better privacy and lower latency.
 
