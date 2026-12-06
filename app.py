@@ -225,8 +225,8 @@ def create_rag_pipeline(chat_model, vectorstore, priority_doc_name):
         "2. **Coding:** Always use triple backticks for code blocks with the language specified "
         "   (e.g., ```python for Python, ```sql for SQL).\n"
         "3. **General Structure:** Use bolding (**text**) for key terms and bullet points for lists.\n"
-        "4. **Citations:** When answering based on specific documents, explicitly mention the source filename "
-        "   (e.g., 'According to [Filename]...').\n"
+        "4. **Citations:** After each claim from the documents, cite the source as "
+        "   (Filename, p. X). Only cite sources shown in the context.\n"
         "\n\n"
         "{context}"
     )
@@ -241,8 +241,8 @@ def create_rag_pipeline(chat_model, vectorstore, priority_doc_name):
 
     # Custom Document Prompt to inject metadata into the context string
     document_prompt = PromptTemplate(
-        input_variables=["page_content", "source"],
-        template="Source: {source}\nContent: {page_content}",
+        input_variables=["page_content", "source", "page"],
+        template="Source: {source}(page {page})\nContent: {page_content}",
     )
 
     question_answer_chain = create_stuff_documents_chain(
@@ -324,6 +324,12 @@ if user_query:
                     with st.expander("🧠 Model  Thought Process"):
                         st.write(thinking)
                 st.write(final_answer)
+                with st.expander("📚 Sources used"):
+                    for d in response["context"]:
+                        st.markdown(
+                            f"**{d.metadata['source']}**, page {d.metadata['page']}"
+                        )
+                        st.caption(d.page_content[:200] + "...")
                 st_copy_to_clipboard(final_answer)
 
             st.session_state.chat_history.extend(
