@@ -70,7 +70,7 @@ def parse_response(text):
 
 # --- Sidebar ---
 with st.sidebar:
-    st.title("🤖 Conversational RAG System")
+    st.title("🤖 Agentic RAG System")
     model_options = {
         "Fast & Lightweight": "openai/gpt-oss-20b",
         "Deep Thinker (Slower)": "openai/gpt-oss-120b",
