@@ -169,7 +169,7 @@ def get_llm_chain(model_id, api_key):
     """
     effort = None
     # Reasoning models need "room to breathe"
-    if "gpt-oss-120b" in model_id.lower() in model_id.lower():
+    if "gpt-oss-120b" in model_id.lower():
         effort = "high"
         max_tokens = 4000  # Massive limit for thinking + answer
         temp = 0.6

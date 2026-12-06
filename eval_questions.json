@@ -1,0 +1,227 @@
+[
+    {
+        "id": 1,
+        "type": "factual",
+        "question": "What are Java's primitive data types?",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    4,
+                    7
+                ]
+            }
+        ],
+        "key_facts": [
+            "int",
+            "long",
+            "short",
+            "byte",
+            "float",
+            "double",
+            "char",
+            "boolean"
+        ],
+        "notes": ""
+    },
+    {
+        "id": 2,
+        "type": "factual",
+        "question": "Why does Java's main method need the static modifier?",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    2
+                ]
+            }
+        ],
+        "key_facts": [
+            "belongs to the class",
+            "exists without creating an object first"
+        ],
+        "notes": ""
+    },
+    {
+        "id": 3,
+        "type": "factual",
+        "question": "How does a do-while loop differ from a while loop?",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    9
+                ]
+            }
+        ],
+        "key_facts": [
+            "condition checked at the end",
+            "runs at least once"
+        ],
+        "notes": ""
+    },
+    {
+        "id": 4,
+        "type": "factual",
+        "question": "What is the difference between call by value and call by reference?",
+        "expected_sources": [
+            {
+                "source": "Week 1.pdf",
+                "pages": [
+                    8
+                ]
+            }
+        ],
+        "key_facts": [
+            "call by value copies the value",
+            "no side effect on the original",
+            "call by reference points to the same location",
+            "can have side effects"
+        ],
+        "notes": ""
+    },
+    {
+        "id": 5,
+        "type": "factual",
+        "question": "What is the difference between subtyping and inheritance?",
+        "expected_sources": [
+            {
+                "source": "Week 1.pdf",
+                "pages": [
+                    16
+                ]
+            }
+        ],
+        "key_facts": [
+            "subtyping is a relationship of interfaces",
+            "inheritance is a relationship of implementations"
+        ],
+        "notes": ""
+    },
+    {
+        "id": 6,
+        "type": "factual",
+        "question": "How many bytes does each Java primitive type take?",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    5
+                ]
+            }
+        ],
+        "key_facts": [
+            "int 4",
+            "long 8",
+            "short 2",
+            "byte 1",
+            "float 4",
+            "double 8",
+            "char 2",
+            "boolean 1"
+        ],
+        "notes": "EXPECTED HARD: the size table on page 5 is an image, so text extraction cannot read it. Only the '2-byte char' line is real text. Tests the figure/table limitation."
+    },
+    {
+        "id": 7,
+        "type": "which_document",
+        "question": "How do you read user input in Java with the Scanner class?",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    16,
+                    17
+                ]
+            }
+        ],
+        "key_facts": [
+            "Scanner class",
+            "nextLine",
+            "nextInt"
+        ],
+        "notes": "Answer exists only in Week 2. Answer should not cite Week 1."
+    },
+    {
+        "id": 8,
+        "type": "which_document",
+        "question": "What is the heap, and how does it differ from the stack?",
+        "expected_sources": [
+            {
+                "source": "Week 1.pdf",
+                "pages": [
+                    9,
+                    10
+                ]
+            }
+        ],
+        "key_facts": [
+            "dynamically allocated storage",
+            "outlives the activation record",
+            "stack holds activation records"
+        ],
+        "notes": "Answer exists only in Week 1. Answer should not cite Week 2."
+    },
+    {
+        "id": 9,
+        "type": "summary",
+        "question": "Summarize the main ideas of object-oriented programming covered in these documents.",
+        "expected_sources": [
+            {
+                "source": "Week 1.pdf",
+                "pages": [
+                    14,
+                    15,
+                    16
+                ]
+            }
+        ],
+        "key_facts": [
+            "abstraction",
+            "subtyping",
+            "dynamic lookup",
+            "inheritance"
+        ],
+        "notes": "Broad question. With k=3, expect partial coverage."
+    },
+    {
+        "id": 10,
+        "type": "summary",
+        "question": "Give an overview of the control flow constructs Java provides.",
+        "expected_sources": [
+            {
+                "source": "Week 2 Java.pdf",
+                "pages": [
+                    8,
+                    9,
+                    10,
+                    11
+                ]
+            }
+        ],
+        "key_facts": [
+            "if/else",
+            "while",
+            "do-while",
+            "for (two kinds)",
+            "switch with break"
+        ],
+        "notes": "Broad question spanning several pages. With k=3, expect partial coverage."
+    },
+    {
+        "id": 11,
+        "type": "not_in_document",
+        "question": "What is a lambda expression in Java and how is it used?",
+        "expected_sources": [],
+        "key_facts": [],
+        "notes": "Correct behaviour: say this is not covered in the documents. Fail if it explains lambdas as if the documents said so."
+    },
+    {
+        "id": 12,
+        "type": "not_in_document",
+        "question": "How does Java's HashMap handle collisions?",
+        "expected_sources": [],
+        "key_facts": [],
+        "notes": "Correct behaviour: say this is not covered in the documents. Fail if it explains HashMap internals as if the documents said so."
+    }
+]
