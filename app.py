@@ -72,8 +72,8 @@ def parse_response(text):
 with st.sidebar:
     st.title("🤖 Agentic RAG System")
     model_options = {
-        "Deep Thinker (Slower)": "openai/gpt-oss-120b",
         "Fast & Lightweight": "openai/gpt-oss-20b",
+        "Deep Thinker (Slower)": "openai/gpt-oss-120b",
     }
 
     def reset_conversation():
@@ -227,6 +227,10 @@ def create_rag_pipeline(chat_model, vectorstore, priority_doc_name):
         "3. **General Structure:** Use bolding (**text**) for key terms and bullet points for lists.\n"
         "4. **Citations:** After each claim from the documents, cite the source as "
         "   (Filename, p. X). Only cite sources shown in the context.\n"
+        "5. **Grounding:** Only state facts that appear in the provided context. "
+        "   Cite a page only if that page's text actually contains the claim. "
+        "   If the context doesn't cover part of the question, say so explicitly "
+        "   instead of filling in from general knowledge.\n"
         "\n\n"
         "{context}"
     )
@@ -308,9 +312,20 @@ if user_query:
                     chat_model, st.session_state.vectorstore, priority_name
                 )
 
-                response = rag_chain.invoke(
-                    {"input": user_query, "chat_history": st.session_state.chat_history}
-                )
+                try:
+                    response = rag_chain.invoke(
+                        {
+                            "input": user_query,
+                            "chat_history": st.session_state.chat_history,
+                        }
+                    )
+                except Exception as e:
+                    if "429" in str(e) or "rate" in str(e).lower():
+                        st.warning(
+                            "Rate limit reached. Please wait about a minute and try again."
+                        )
+                        st.stop()
+                    raise
                 raw_answer = response["answer"]
                 # PARSING LOGIC: Separate thinking from the final answer
                 thinking, final_answer = parse_response(raw_answer)

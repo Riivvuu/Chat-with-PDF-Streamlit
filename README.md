@@ -3,7 +3,7 @@
 
 # Agentic RAG System: Chat with your PDF
 
-An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system built with Streamlit, LangChain, Hugging Face, and GroqCloud API. This application allows users to upload multiple PDF documents and engage in a context-aware conversation with specialized AI models, including the reasoning-heavy gpt-oss.
+An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system built with Streamlit, LangChain, Hugging Face, and GroqCloud API. This application allows users to upload multiple PDF documents and engage in a context-aware conversation with specialized AI models, including the reasoning-heavy gpt-oss-120b.
 
 ## Key Features
 
@@ -58,7 +58,6 @@ An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system bu
   "summarize everything" questions see a small slice of the documents.
 - **Priority document:** Currently a prompt hint and ordering only; it does
   not weight retrieval.
-- **Citations:** File-level only; page numbers are not tracked yet.
 - **Scanned PDFs:** No OCR; image-only PDFs produce no text.
 - **Tables/figures/links:** Extracted as plain text and may be noisy.
 - **Persistence:** The index is held in session memory and rebuilt on refresh.
@@ -66,6 +65,7 @@ An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system bu
   Groq API to generate answers.
 - **Models:** Depend on Groq's available models, which change over time.
 - **Evaluation:** No formal accuracy evaluation yet (planned).
+- **Free-tier API:** if you hit a rate-limit message, please wait a minute.
 
 ## Planned Improvements
 Per-page citations, per-file retrieval, an evaluation set, and
