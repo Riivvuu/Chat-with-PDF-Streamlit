@@ -7,19 +7,18 @@ An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system bu
 
 ## Key Features
 
-* Multi-Model Selection: Switch between gpt-oss-20b for fast responses, and gpt-oss-120b for deep reasoning tasks.
-* Reasoning Transparency: View the AI's internal "thought process" (Chain-of-Thought) when using gpt-oss-120b models.
-* Agentic Retrieval: Uses a "History-Aware Retriever" that rephrases user queries based on conversation context to ensure the AI always finds the most relevant information.
-* Source Citation: The assistant explicitly mentions which document it is referencing.
-* Scientific & Technical Ready: Full support for LaTeX mathematical rendering and syntax-highlighted code blocks.
-* Local Embeddings: Efficient document indexing using sentence-transformers running locally on your CPU for better privacy and lower latency.
+* **Multi-Model Selection:** Switch between gpt-oss-20b for fast responses, and gpt-oss-120b for deep reasoning tasks.
+* **Agentic Retrieval:** Uses a "History-Aware Retriever" that rephrases user queries based on conversation context to ensure the AI always finds the most relevant information.
+* **Source Citation:** The assistant explicitly mentions which document it is referencing.
+* **Scientific & Technical Ready:** Full support for LaTeX mathematical rendering and syntax-highlighted code blocks.
+* **Local Embeddings:** Efficient document indexing using sentence-transformers running locally on the CPU for better privacy and lower latency.
 
 ## Technology Stack
-* Frontend: Streamlit
-* Orchestration: LangChain (v1.0 patterns)
-* Vector Database: FAISS (Facebook AI Similarity Search)
-* Embeddings: all-MiniLM-L6-v2 (Local)
-* LLM Hosting: ChatGroq
+* **Frontend:** Streamlit
+* **Orchestration:** LangChain (v1.0 patterns)
+* **Vector Database:** FAISS (Facebook AI Similarity Search)
+* **Embeddings:** all-MiniLM-L6-v2 (Local)
+* **LLM Hosting:** ChatGroq
 
 ## Local Setup
 1. Prerequisites-
@@ -49,9 +48,28 @@ An advanced, agent-driven Retrieval-Augmented Generation (Agentic RAG) system bu
 
 ## How it works
 
-1. Ingestion: Documents are split into 1000-character chunks with a 200-character overlap to preserve context.
-2. Vector Store: Chunks are converted into numerical embeddings using all-MiniLM-L6-v2 and stored in a FAISS index for lightning-fast search.
-3. Agentic Loop: The system uses a "History-Aware Retriever" to refine user queries before searching, ensuring the AI finds the most relevant "slices" of information.
+1. **Ingestion**: Documents are split into 1000-character chunks with a 200-character overlap to preserve context.
+2. **Vector Store**: Chunks are converted into numerical embeddings using all-MiniLM-L6-v2 and stored in a FAISS index for lightning-fast search.
+3. **Agentic Loop**: The system uses a "History-Aware Retriever" to refine user queries before searching, ensuring the AI finds the most relevant "slices" of information.
+
+## Known Limitations
+
+- **Retrieval depth:** Only the top 3 chunks are retrieved, so broad
+  "summarize everything" questions see a small slice of the documents.
+- **Priority document:** Currently a prompt hint and ordering only; it does
+  not weight retrieval.
+- **Citations:** File-level only; page numbers are not tracked yet.
+- **Scanned PDFs:** No OCR; image-only PDFs produce no text.
+- **Tables/figures/links:** Extracted as plain text and may be noisy.
+- **Persistence:** The index is held in session memory and rebuilt on refresh.
+- **Privacy:** Embeddings run locally, but retrieved text is sent to the
+  Groq API to generate answers.
+- **Models:** Depend on Groq's available models, which change over time.
+- **Evaluation:** No formal accuracy evaluation yet (planned).
+
+## Planned Improvements
+Per-page citations, per-file retrieval, an evaluation set, and
+tool-calling experiments.
 
 ## Project Structure
 

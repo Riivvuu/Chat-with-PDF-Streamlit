@@ -131,18 +131,22 @@ def get_pdf_documents(uploaded_files, priority_filename=None):
         )
 
     for pdf_file in uploaded_files:
-        pdf_file.seek(0)  # Ensuring we're at the start of the file
+        pdf_file.seek(0)
         pdf_reader = PdfReader(pdf_file)
-        file_text = ""
-        for page in pdf_reader.pages:
-            file_text += page.extract_text() or ""
-
-        # Adding metadata so the LLM can "see" the source
-        metadata = {
-            "source": pdf_file.name,
-            "is_priority": (pdf_file.name == priority_filename),
-        }
-        documents.append(Document(page_content=file_text, metadata=metadata))
+        for page_num, page in enumerate(pdf_reader.pages, start=1):
+            text = page.extract_text() or ""
+            if not text.strip():
+                continue  # skip blank/scanned pages
+            documents.append(
+                Document(
+                    page_content=text,
+                    metadata={
+                        "source": pdf_file.name,
+                        "page": page_num,
+                        "is_priority": (pdf_file.name == priority_filename),
+                    },
+                )
+            )
     return documents
 
 
@@ -213,6 +217,7 @@ def create_rag_pipeline(chat_model, vectorstore, priority_doc_name):
         f"The user has prioritized the document: '{priority_doc_name}'. "
         "If you see information from that source, give it higher weight. "
         "If you don't know the answer, say that you don't know.\n\n"
+        ""
         "**FORMATTING GUIDELINES:**\n"
         "1. **Math & Science:** Use standard LaTeX for all equations. "
         "   - Inline: $E=mc^2$ (single dollar signs)\n"
